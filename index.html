@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlackTech School - منصة تعليم البرمجة الاحترافية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #000000;
+            --accent: #00ff88;
+            --accent-dark: #00cc6a;
+            --accent-light: #66ffaa;
+            --dark-bg: #0a0a0a;
+            --darker-bg: #050505;
+            --card-bg: #111111;
+            --card-hover: #1a1a1a;
+            --light-text: #ffffff;
+            --gray-text: #b0b0b0;
+            --success: #00ff88;
+            --warning: #ffaa00;
+            --error: #ff4444;
+            --gold: #ffd700;
+            --silver: #c0c0c0;
+            --bronze: #cd7f32;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--dark-bg);
+            color: var(--light-text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* الهيدر المتقدم */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, #1a1a1a 100%);
+            padding: 1rem 2rem;
+            border-bottom: 3px solid var(--accent);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: transform 0.3s;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-icon {
+            background: var(--accent);
+            color: var(--primary);
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 15px rgba(0,255,136,0.3);
+        }
+
+        .logo-text h1 {
+            color: var(--accent);
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo-text .ar-name {
+            font-size: 1rem;
+            color: var(--gray-text);
+            font-weight: 500;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.05);
+            padding: 0.7rem 1.2rem;
+            border-radius: 25px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s;
+        }
+
+        .stat-item:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateY(-2px);
+        }
+
+        .stat-icon {
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        .stat-number {
+            color: var(--accent);
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            color: var(--gray-text);
+            font-size: 0.8rem;
+        }
+
+        /* التنقل */
+        .nav-container {
+            background: var(--darker-bg);
+            padding: 1rem 2rem;
+            margin-top: 80px;
+            border-bottom: 1px solid #333;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 0;
+            max-width: 1400px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 0.5rem;
+            border: 1px solid #333;
+        }
+
+        .nav-tab {
+            flex: 1;
+            text-align: center;
+            padding: 1rem 1.5rem;
+            background: transparent;
+            border: none;
+            color: var(--gray-text);
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .nav-tab.active {
+            background: var(--accent);
+            color: var(--primary);
+            box-shadow: 0 4px 15px rgba(0,255,136,0.3);
+        }
+
+        .nav-tab:hover:not(.active) {
+            background: rgba(255,255,255,0.05);
+            color: var(--light-text);
+        }
+
+        /* المحتوى الرئيسي */
+        .main-content {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* قسم الدروس */
+        .lessons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .lesson-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #333;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+
+        .lesson-header {
+            background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+            padding: 1.5rem;
+            border-bottom: 1px solid #333;
+        }
+
+        .lesson-badge {
+            background: var(--accent);
+            color: var(--primary);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .lesson-title {
+            color: var(--light-text);
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .lesson-description {
+            color: var(--gray-text);
+            line-height: 1.6;
+        }
+
+        .lesson-content {
+            padding: 1.5rem;
+        }
+
+        .code-explanation {
+            background: rgba(0,255,136,0.1);
+            border-left: 4px solid var(--accent);
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1rem 0;
+        }
+
+        .code-example {
+            background: #1e1e1e;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border: 1px solid #333;
+            font-family: 'Courier New', monospace;
+            position: relative;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            color: var(--gray-text);
+            padding: 0.3rem 0.8rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .code-line {
+            margin-bottom: 0.5rem;
+            line-height: 1.5;
+        }
+
+        .code-comment { color: #6a9955; }
+        .code-keyword { color: #569cd6; }
+        .code-string { color: #ce9178; }
+        .code-function { color: #dcdcaa; }
+        .code-number { color: #b5cea8; }
+        .code-operator { color: #d4d4d4; }
+
+        /* محرر الأكواد المتقدم */
+        .editor-container {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #333;
+            margin: 2rem 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .editor-header {
+            background: #2d2d2d;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .editor-title {
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .editor-controls {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--primary);
+            box-shadow: 0 4px 15px rgba(0,255,136,0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,255,136,0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            color: var(--light-text);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-2px);
+        }
+
+        .editor-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+
+        @media (max-width: 768px) {
+            .editor-body {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .code-input {
+            background: #1e1e1e;
+            border: none;
+            padding: 1.5rem;
+            color: #d4d4d4;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            resize: none;
+            outline: none;
+            min-height: 300px;
+            border-right: 1px solid #333;
+        }
+
+        .output-panel {
+            background: #1e1e1e;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .output-title {
+            color: var(--accent);
+            font-weight: bold;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .output-content {
+            background: #2d2d2d;
+            border-radius: 8px;
+            padding: 1rem;
+            min-height: 200px;
+            font-family: 'Courier New', monospace;
+            color: #d4d4d4;
+            border: 1px solid #333;
+        }
+
+        /* قسم الاختبارات */
+        .quiz-container {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 1px solid #333;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #333;
+        }
+
+        .quiz-progress {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .progress-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: conic-gradient(var(--accent) 0%, #333 0%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .progress-text {
+            position: absolute;
+            font-weight: bold;
+            color: var(--light-text);
+        }
+
+        .question-card {
+            background: rgba(255,255,255,0.05);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--accent);
+        }
+
+        .question-text {
+            color: var(--light-text);
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .option {
+            background: #2d2d2d;
+            padding: 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid #333;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option:hover {
+            background: #3d3d3d;
+            transform: translateY(-2px);
+        }
+
+        .option.correct {
+            background: rgba(0,255,136,0.2);
+            border-color: var(--accent);
+        }
+
+        .option.incorrect {
+            background: rgba(255,68,68,0.2);
+            border-color: var(--error);
+        }
+
+        .option-feedback {
+            position: absolute;
+            top: 50%;
+            right: 1rem;
+            transform: translateY(-50%);
+            font-weight: bold;
+        }
+
+        .correct .option-feedback { color: var(--success); }
+        .incorrect .option-feedback { color: var(--error); }
+
+        /* قسم الإنجازات */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .achievement-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid #333;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .achievement-card.unlocked {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, var(--card-bg), rgba(0,255,136,0.1));
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .achievement-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.7;
+        }
+
+        .unlocked .achievement-icon {
+            opacity: 1;
+            color: var(--accent);
+        }
+
+        .achievement-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--accent);
+            color: var(--primary);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* الفوتر */
+        .footer {
+            background: var(--darker-bg);
+            padding: 3rem 2rem 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid #333;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .footer-logo h3 {
+            color: var(--accent);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo p {
+            color: var(--gray-text);
+            line-height: 1.7;
+        }
+
+        .footer-links h4 {
+            color: var(--light-text);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--gray-text);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 3rem;
+            margin-top: 3rem;
+            border-top: 1px solid #333;
+            color: var(--gray-text);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .header-stats {
+                justify-content: center;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .editor-body {
+                grid-template-columns: 1fr;
+            }
+            
+            .code-input {
+                border-right: none;
+                border-bottom: 1px solid #333;
+            }
+        }
+
+        /* تأثيرات إضافية */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0,255,136,0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(0,255,136,0); }
+            100% { box-shadow: 0 0 0 0 rgba(0,255,136,0); }
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>BlackTech School</h1>
+                    <div class="ar-name">مدرسة بلاك تك الاحترافية</div>
+                </div>
+            </div>
+            <div class="header-stats">
+                <div class="stat-item">
+                    <i class="fas fa-star stat-icon"></i>
+                    <div>
+                        <div class="stat-number" id="points">1,570</div>
+                        <div class="stat-label">النقاط</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-trophy stat-icon"></i>
+                    <div>
+                        <div class="stat-number" id="level">5</div>
+                        <div class="stat-label">المستوى</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-check-circle stat-icon"></i>
+                    <div>
+                        <div class="stat-number">87%</div>
+                        <div class="stat-label">معدل النجاح</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- التنقل -->
+    <nav class="nav-container">
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection('lessons')">
+                <i class="fas fa-graduation-cap"></i>
+                الدروس
+            </button>
+            <button class="nav-tab" onclick="showSection('practice')">
+                <i class="fas fa-code"></i>
+                التطبيق
+            </button>
+            <button class="nav-tab" onclick="showSection('quizzes')">
+                <i class="fas fa-question-circle"></i>
+                الاختبارات
+            </button>
+            <button class="nav-tab" onclick="showSection('achievements')">
+                <i class="fas fa-trophy"></i>
+                الإنجازات
+            </button>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="main-content">
+        <!-- قسم الدروس -->
+        <section id="lessons" class="content-section active">
+            <h2 style="color: var(--accent); margin-bottom: 2rem; font-size: 2rem;">📚 دروس البرمجة</h2>
+            
+            <div class="lessons-grid">
+                <!-- درس المتغيرات -->
+                <div class="lesson-card">
+                    <div class="lesson-header">
+                        <span class="lesson-badge">مبتدئ</span>
+                        <h3 class="lesson-title">المتغيرات وأنواع البيانات</h3>
+                        <p class="lesson-description">تعلم كيفية تخزين البيانات واستخدامها في البرامج</p>
+                    </div>
+                    <div class="lesson-content">
+                        <div class="code-explanation">
+                            <strong>💡 الشرح:</strong> المتغيرات هي أماكن في الذاكرة نخزن فيها البيانات. في بايثون، نستخدم المتغيرات لحفظ الأرقام، النصوص، والقيم الأخرى.
+                        </div>
+                        
+                        <div class="code-example">
+                            <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            <div class="code-line"><span class="code-comment"># إنشاء متغيرات</span></div>
+                            <div class="code-line">الاسم = <span class="code-string">"أحمد"</span></div>
+                            <div class="code-line">العمر = <span class="code-number">20</span></div>
+                            <div class="code-line">الطول = <span class="code-number">175.5</span></div>
+                            <div class="code-line"></div>
+                            <div class="code-line"><span class="code-comment"># استخدام المتغيرات</span></div>
+                            <div class="code-line"><span class="code-function">print</span>(<span class="code-string">"اسمي: "</span> <span class="code-operator">+</span> الاسم)</div>
+                            <div class="code-line"><span class="code-function">print</span>(<span class="code-string">"عمري: "</span>, العمر)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- lesson 2 -->
+                <div class="lesson-card">
+                    <div class="lesson-header">
+                        <span class="lesson-badge">مبتدئ</span>
+                        <h3 class="lesson-title">الجمل الشرطية if</h3>
+                        <p class="lesson-description">اتخاذ القرارات في البرامج بناءً على شروط محددة</p>
+                    </div>
+                    <div class="lesson-content">
+                        <div class="code-explanation">
+                            <strong>💡 الشرح:</strong> الجمل الشرطية تسمح للبرنامج باتخاذ قرارات مختلفة بناءً على شروط معينة.
+                        </div>
+                        
+                        <div class="code-example">
+                            <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            <div class="code-line">الدرجة = <span class="code-number">85</span></div>
+                            <div class="code-line"></div>
+                            <div class="code-line"><span class="code-keyword">if</span> الدرجة <span class="code-operator">>=</span> <span class="code-number">90</span>:</div>
+                            <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">print</span>(<span class="code-string">"ممتاز!"</span>)</div>
+                            <div class="code-line"><span class="code-keyword">elif</span> الدرجة <span class="code-operator">>=</span> <span class="code-number">75</span>:</div>
+                            <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">print</span>(<span class="code-string">"جيد جداً"</span>)</div>
+                            <div class="code-line"><span class="code-keyword">else</span>:</div>
+                            <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">print</span>(<span class="code-string">"حاول مرة أخرى"</span>)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- lesson 3 -->
+                <div class="lesson-card">
+                    <div class="lesson-header">
+                        <span class="lesson-badge">متوسط</span>
+                        <h3 class="lesson-title">الحلقات التكرارية</h3>
+                        <p class="lesson-description">تكرار تنفيذ الأوامر باستخدام for و while</p>
+                    </div>
+                    <div class="lesson-content">
+                        <div class="code-explanation">
+                            <strong>💡 الشرح:</strong> الحلقات التكرارية تمكننا من تنفيذ مجموعة من الأوامر عدة مرات.
+                        </div>
+                        
+                        <div class="code-example">
+                            <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+                            <div class="code-line"><span class="code-comment"># حلقة for</span></div>
+                            <div class="code-line"><span class="code-keyword">for</span> i <span class="code-keyword">in</span> <span class="code-function">range</span>(<span class="code-number">5</span>):</div>
+                            <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">print</span>(<span class="code-string">"التكرار رقم"</span>, i)</div>
+                            <div class="code-line"></div>
+                            <div class="code-line"><span class="code-comment"># حلقة while</span></div>
+                            <div class="code-line">العدد = <span class="code-number">1</span></div>
+                            <div class="code-line"><span class="code-keyword">while</span> العدد <span class="code-operator"><=</span> <span class="code-number">3</span>:</div>
+                            <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-function">print</span>(<span class="code-string">"العدد:"</span>, العدد)</div>
+                            <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;العدد <span class="code-operator">+=</span> <span class="code-number">1</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم التطبيق -->
+        <section id="practice" class="content-section">
+            <h2 style="color: var(--accent); margin-bottom: 2rem; font-size: 2rem;">💻 التطبيق العملي</h2>
+            
+            <div class="editor-container">
+                <div class="editor-header">
+                    <span class="editor-title">
+                        <i class="fas fa-code"></i>
+                        محرر الكود التفاعلي
+                    </span>
+                    <div class="editor-controls">
+                        <button class="btn btn-secondary" onclick="resetCode()">
+                            <i class="fas fa-redo"></i>
+                            إعادة تعيين
+                        </button>
+                        <button class="btn btn-primary" onclick="runCode()">
+                            <i class="fas fa-play"></i>
+                            تشغيل الكود
+                        </button>
+                    </div>
+                </div>
+                <div class="editor-body">
+                    <textarea id="codeInput" class="code-input" placeholder="اكتب كود Python هنا..."># اكتب كودك هنا
+الاسم = "أحمد"
+العمر = 20
+
+print("اسمي:", الاسم)
+print("عمري:", العمر)
+print("سأصبح مبرمجاً محترفاً!")</textarea>
+                    <div class="output-panel">
+                        <div class="output-title">
+                            <i class="fas fa-terminal"></i>
+                            النتيجة
+                        </div>
+                        <div class="output-content" id="outputResult">
+                            <!-- النتائج تظهر هنا -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quiz-container">
+                <h3 style="color: var(--accent); margin-bottom: 1rem;">🎯 التحدي العملي</h3>
+                <p style="color: var(--gray-text); margin-bottom: 1.5rem;">اكتب برنامج يحسب مجموع الأعداد من 1 إلى 10 ويطبع النتيجة.</p>
+                
+                <div class="code-explanation">
+                    <strong>💡 تلميح:</strong> استخدم حلقة for مع دالة range()
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الاختبارات -->
+        <section id="quizzes" class="content-section">
+            <h2 style="color: var(--accent); margin-bottom: 2rem; font-size: 2rem;">🧩 الاختبارات</h2>
+            
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <h3 style="color: var(--light-text);">اختبار المتغيرات والعمليات</h3>
+                    <div class="quiz-progress">
+                        <div class="progress-circle" id="progressCircle">
+                            <div class="progress-text">0%</div>
+                        </div>
+                        <div>
+                            <div style="color: var(--accent); font-weight: bold;" id="score">0/3</div>
+                            <div style="color: var(--gray-text); font-size: 0.9rem;">النقاط</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-card" id="question1">
+                    <div class="question-text">
+                        1. ما هو ناتج الكود التالي؟<br>
+                        <code>x = 5<br>y = 3<br>print(x + y * 2)</code>
+                    </div>
+                    <div class="options-grid">
+                        <div class="option" onclick="checkAnswer(this, 0, 11)">11</div>
+                        <div class="option" onclick="checkAnswer(this, 1, 11)">16</div>
+                        <div class="option" onclick="checkAnswer(this, 2, 11)">13</div>
+                        <div class="option" onclick="checkAnswer(this, 3, 11)">8</div>
+                    </div>
+                </div>
+
+                <div class="question-card" id="question2">
+                    <div class="question-text">
+                        2. كيف تنشئ متغيراً لتخزين النص "مرحبا بالعالم" في Python؟
+                    </div>
+                    <div class="options-grid">
+                        <div class="option" onclick="checkAnswer(this, 0, 'text')">text = "مرحبا بالعالم"</div>
+                        <div class="option" onclick="checkAnswer(this, 1, 'text')">text = مرحبا بالعالم</div>
+                        <div class="option" onclick="checkAnswer(this, 2, 'text')">string text = "مرحبا بالعالم"</div>
+                        <div class="option" onclick="checkAnswer(this, 3, 'text')">var text = "مرحبا بالعالم"</div>
+                    </div>
+                </div>
+
+                <div class="question-card" id="question3">
+                    <div class="question-text">
+                        3. ما نوع البيانات الذي يخزنه المتغير: <code>age = 25.5</code>
+                    </div>
+                    <div class="options-grid">
+                        <div class="option" onclick="checkAnswer(this, 0, 'float')">float</div>
+                        <div class="option" onclick="checkAnswer(this, 1, 'float')">int</div>
+                        <div class="option" onclick="checkAnswer(this, 2, 'float')">string</div>
+                        <div class="option" onclick="checkAnswer(this, 3, 'float')">bool</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم الإنجازات -->
+        <section id="achievements" class="content-section">
+            <h2 style="color: var(--accent); margin-bottom: 2rem; font-size: 2rem;">🏆 الإنجازات</h2>
+            
+            <div class="achievements-grid">
+                <div class="achievement-card unlocked">
+                    <div class="achievement-badge">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div class="achievement-icon">🚀</div>
+                    <h4>البداية القوية</h4>
+                    <p>أكمل أول درس برمجة</p>
+                    <div style="color: var(--accent); margin-top: 1rem; font-weight: bold;">+50 نقطة</div>
+                </div>
+
+                <div class="achievement-card unlocked">
+                    <div class="achievement-badge">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div class="achievement-icon">💻</div>
+                    <h4>مبرمج مبتدئ</h4>
+                    <p>اكتب 100 سطر كود</p>
+                    <div style="color: var(--accent); margin-top: 1rem; font-weight: bold;">+100 نقطة</div>
+                </div>
+
+                <div class="achievement-card">
+                    <div class="achievement-icon">🎯</div>
+                    <h4>دقة الإجابات</h4>
+                    <p>أجب على 20 سؤال بشكل صحيح</p>
+                    <div style="color: var(--gray-text); margin-top: 1rem; font-weight: bold;">+150 نقطة</div>
+                </div>
+
+                <div class="achievement-card">
+                    <div class="achievement-icon">⚡</div>
+                    <h4>السرعة البرقية</h4>
+                    <p>أكمل تحدي في أقل من دقيقة</p>
+                    <div style="color: var(--gray-text); margin-top: 1rem; font-weight: bold;">+200 نقطة</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h3>BlackTech School</h3>
+                <p>منصة تعليم البرمجة الاحترافية الأولى في العالم العربي. نهدف إلى تمكين المبرمجين وتطوير مهاراتهم لتلبية متطلبات العصر الرقمي.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>الدروس</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-play-circle"></i> Python للمبتدئين</a></li>
+                    <li><a href="#"><i class="fas fa-play-circle"></i> تطوير الويب</a></li>
+                    <li><a href="#"><i class="fas fa-play-circle"></i> قواعد البيانات</a></li>
+                    <li><a href="#"><i class="fas fa-play-circle"></i> الخوارزميات</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>المساعدة</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-question-circle"></i> الأسئلة الشائعة</a></li>
+                    <li><a href="#"><i class="fas fa-envelope"></i> اتصل بنا</a></li>
+                    <li><a href="#"><i class="fas fa-file-alt"></i> الشروط والأحكام</a></li>
+                    <li><a href="#"><i class="fas fa-shield-alt"></i> الخصوصية</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>التواصل</h4>
+                <ul>
+                    <li><a href="#"><i class="fab fa-telegram"></i> Telegram</a></li>
+                    <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                    <li><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                    <li><a href="#"><i class="fab fa-github"></i> GitHub</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© 2024 BlackTech School. جميع الحقوق محفوظة. | تم التطوير بكل ❤️ للمجتمع البرمجي العربي</p>
+        </div>
+    </footer>
+
+    <script>
+        // إدارة الأقسام
+        function showSection(sectionId) {
+            // إخفاء جميع الأقسام
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // إلغاء تفعيل جميع الأزرار
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // إظهار القسم المطلوب
+            document.getElementById(sectionId).classList.add('active');
+            
+            // تفعيل الزر المطلوب
+            event.target.classList.add('active');
+        }
+
+        // تشغيل الكود
+        function runCode() {
+            const code = document.getElementById('codeInput').value;
+            const output = document.getElementById('outputResult');
+            
+            output.innerHTML = `
+                <div style="color: var(--success); margin-bottom: 10px;">
+                    <i class="fas fa-play-circle"></i> تشغيل الكود...
+                </div>
+                <div style="margin-bottom: 15px;">
+                    ${code.split('\n').map(line => {
+                        if (line.trim().startsWith('print(')) {
+                            const match = line.match(/print\(([^)]+)\)/);
+                            if (match) {
+                                let content = match[1];
+                                // إزالة علامات الاقتباس والجمع بين النصوص
+                                content = content.replace(/["']/g, '').replace(/\s*\+\s*/g, ' ').replace(/,/g, ' ');
+                                return `<div style="color: #569cd6;">${content}</div>`;
+                            }
+                        }
+                        return '';
+                    }).filter(Boolean).join('')}
+                </div>
+                <div style="color: var(--success);">
+                    <i class="fas fa-check-circle"></i> تم تنفيذ الكود بنجاح
+                </div>
+            `;
+
+            // منح نقاط
+            updatePoints(15);
+        }
+
+        // إعادة تعيين الكود
+        function resetCode() {
+            document.getElementById('codeInput').value = `# اكتب كودك هنا
+الاسم = "أحمد"
+العمر = 20
+
+print("اسمي:", الاسم)
+print("عمري:", العمر)
+print("سأصبح مبرمجاً محترفاً!")`;
+            document.getElementById('outputResult').innerHTML = '';
+        }
+
+        // نسخ الكود
+        function copyCode(button) {
+            const codeExample = button.parentElement;
+            const codeText = codeExample.innerText.replace('نسخ', '').trim();
+            
+            navigator.clipboard.writeText(codeText).then(() => {
+                const originalText = button.textContent;
+                button.textContent = 'تم النسخ!';
+                button.style.background = 'var(--success)';
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.style.background = '';
+                }, 2000);
+            });
+        }
+
+        // نظام النقاط والمستويات
+        let points = 1570;
+        let level = 5;
+        let quizScore = 0;
+        let totalQuestions = 3;
+
+        function updatePoints(newPoints) {
+            points += newPoints;
+            document.getElementById('points').textContent = points.toLocaleString();
+            
+            // تحديث المستوى كل 300 نقطة
+            const newLevel = Math.floor(points / 300) + 1;
+            if (newLevel > level) {
+                level = newLevel;
+                document.getElementById('level').textContent = level;
+                alert(`🎉 مبروك! لقد وصلت إلى المستوى ${level}!`);
+            }
+        }
+
+        // نظام الاختبارات
+        function checkAnswer(option, questionIndex, correctAnswer) {
+            const options = option.parentElement.querySelectorAll('.option');
+            const isCorrect = option.textContent.includes(correctAnswer.toString());
+            
+            options.forEach(opt => {
+                opt.style.pointerEvents = 'none'; // منع النقر مرة أخرى
+                
+                if (opt.textContent.includes(correctAnswer.toString())) {
+                    opt.classList.add('correct');
+                    opt.innerHTML += ' <span class="option-feedback">✓</span>';
+                } else if (opt === option && !isCorrect) {
+                    opt.classList.add('incorrect');
+                    opt.innerHTML += ' <span class="option-feedback">✗</span>';
+                }
+            });
+
+            if (isCorrect) {
+                quizScore++;
+                updatePoints(25);
+                updateQuizProgress();
+            }
+        }
+
+        function updateQuizProgress() {
+            const progress = (quizScore / totalQuestions) * 100;
+            const progressCircle = document.getElementById('progressCircle');
+            const progressText = progressCircle.querySelector('.progress-text');
+            const scoreDisplay = document.getElementById('score');
+            
+            progressCircle.style.background = `conic-gradient(var(--accent) ${progress}%, #333 ${progress}%)`;
+            progressText.textContent = `${Math.round(progress)}%`;
+            scoreDisplay.textContent = `${quizScore}/${totalQuestions}`;
+            
+            if (quizScore === totalQuestions) {
+                setTimeout(() => {
+                    alert('🎊 مبروك! لقد أكملت الاختبار بنجاح!');
+                }, 500);
+            }
+        }
+
+        // التهيئة الأولية
+        document.addEventListener('DOMContentLoaded', function() {
+            updateQuizProgress();
+        });
+    </script>
+</body>
+</html>
